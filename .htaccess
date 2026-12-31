@@ -1,0 +1,22 @@
+# Lumière Luxe Salon & Spa — SEO URLs & Security Headers
+Options -Indexes
+RewriteEngine On
+
+# Security Headers
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set X-XSS-Protection "1; mode=block"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Serve existing files/directories directly
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# SEO-Friendly Routes
+RewriteRule ^branch/([a-z0-9-]+)/?$ branch.php?slug=$1 [L,QSA]
+RewriteRule ^service/([a-z0-9-]+)/?$ service.php?slug=$1 [L,QSA]
+RewriteRule ^blog/([a-z0-9-]+)/?$ blog-detail.php?slug=$1 [L,QSA]
+RewriteRule ^sitemap\.xml$ sitemap.php [L]

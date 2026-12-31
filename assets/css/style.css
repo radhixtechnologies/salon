@@ -1,0 +1,402 @@
+/* ============================================================================
+   Lumière Luxe Salon & Spa — Luxury Editorial Design System
+   Palette: Soft Ivory (#FAF7F2), Warm Sand (#F3ECE4), Espresso (#1F1B18),
+            Champagne Gold (#C59B6D), Rose Gold (#B76E79)
+   ============================================================================ */
+
+:root {
+  --bg-ivory: #FAF7F2;
+  --bg-sand: #F3ECE4;
+  --bg-card: #FFFFFF;
+  --text-dark: #1F1B18;
+  --text-muted: #6E625B;
+  --gold: #C59B6D;
+  --gold-dark: #A67C4E;
+  --rose: #B76E79;
+  --rose-dark: #944F5A;
+  --border-soft: rgba(197, 155, 109, 0.22);
+  --shadow-soft: 0 12px 35px rgba(31, 27, 24, 0.06);
+  --shadow-hover: 0 18px 45px rgba(31, 27, 24, 0.11);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+body {
+  background-color: var(--bg-ivory);
+  color: var(--text-dark);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-serif {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.text-gold { color: var(--gold-dark) !important; }
+.text-rose { color: var(--rose) !important; }
+.bg-sand { background-color: var(--bg-sand) !important; }
+.bg-espresso { background-color: var(--text-dark) !important; color: #fff; }
+
+/* Buttons */
+.btn-luxury {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--rose) 100%);
+  color: #fff !important;
+  border: none;
+  border-radius: 50px;
+  padding: 0.7rem 1.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+  box-shadow: 0 8px 22px rgba(183, 110, 121, 0.28);
+}
+.btn-luxury:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(183, 110, 121, 0.38);
+  opacity: 0.96;
+}
+.btn-outline-luxury {
+  border: 1.5px solid var(--gold);
+  color: var(--text-dark);
+  border-radius: 50px;
+  padding: 0.65rem 1.5rem;
+  font-weight: 600;
+  background: transparent;
+  transition: all 0.25s ease;
+}
+.btn-outline-luxury:hover {
+  background: var(--gold);
+  color: #fff;
+}
+
+/* Sticky Header */
+.salon-navbar {
+  background: rgba(250, 247, 242, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-soft);
+  padding: 0.65rem 0;
+  transition: box-shadow 0.3s ease;
+}
+.salon-navbar.scrolled {
+  box-shadow: 0 8px 24px rgba(31, 27, 24, 0.07);
+}
+.brand-logo {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.brand-logo span {
+  color: var(--rose);
+}
+.navbar-nav .nav-link {
+  color: var(--text-dark);
+  font-size: 0.86rem;
+  font-weight: 500;
+  padding: 0.45rem 0.6rem;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: var(--rose);
+}
+.dropdown-menu {
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  background: var(--bg-card);
+  padding: 0.5rem;
+}
+.dropdown-item {
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.9rem;
+}
+.dropdown-item:hover {
+  background: var(--bg-sand);
+  color: var(--rose-dark);
+}
+
+/* Hero Slider */
+.hero-section {
+  position: relative;
+}
+.hero-slide {
+  min-height: 82vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.hero-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(31, 27, 24, 0.78) 0%, rgba(31, 27, 24, 0.35) 55%, rgba(31, 27, 24, 0.1) 100%);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+  color: #fff;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(197, 155, 109, 0.22);
+  border: 1px solid rgba(197, 155, 109, 0.6);
+  color: #F6E6D4;
+  padding: 0.35rem 1rem;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.hero-title {
+  font-size: clamp(2.5rem, 5vw, 4.3rem);
+  line-height: 1.08;
+  margin-bottom: 1rem;
+}
+
+/* Cards */
+.luxe-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
+}
+.luxe-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+.luxe-card img.card-img-top {
+  height: 240px;
+  object-fit: cover;
+}
+.section-pad {
+  padding: 5rem 0;
+}
+.section-heading {
+  font-size: clamp(2rem, 3.5vw, 2.9rem);
+  margin-bottom: 0.6rem;
+}
+.section-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--rose);
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+/* Before / After Comparison Slider */
+.ba-container {
+  position: relative;
+  width: 100%;
+  max-width: 780px;
+  height: 440px;
+  margin: 0 auto;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-hover);
+  user-select: none;
+}
+.ba-container img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ba-after {
+  clip-path: inset(0 0 0 50%);
+}
+.ba-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  background: #fff;
+  cursor: ew-resize;
+  z-index: 4;
+}
+.ba-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+  border: 2px solid #fff;
+}
+.ba-label {
+  position: absolute;
+  bottom: 14px;
+  padding: 4px 12px;
+  border-radius: 50px;
+  background: rgba(31, 27, 24, 0.72);
+  color: #fff;
+  font-size: 0.78rem;
+  z-index: 3;
+}
+.ba-label.before { left: 14px; }
+.ba-label.after { right: 14px; }
+
+/* Scroll Animations */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+[data-reveal].revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Floating WhatsApp & Sticky Mobile Bar */
+.floating-whatsapp {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  z-index: 1040;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #25D366;
+  color: #fff !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
+  transition: transform 0.25s ease;
+}
+.floating-whatsapp:hover {
+  transform: scale(1.08);
+}
+
+.mobile-sticky-bar {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1035;
+  background: var(--text-dark);
+  padding: 0.6rem 0.9rem;
+  box-shadow: 0 -6px 20px rgba(0,0,0,0.15);
+}
+@media (max-width: 991.98px) {
+  .section-pad { padding: 3.5rem 0; }
+  .hero-slide { min-height: 70vh; }
+  .ba-container { height: 360px; }
+}
+@media (max-width: 767.98px) {
+  .mobile-sticky-bar { display: flex; gap: 0.6rem; padding-bottom: calc(0.6rem + env(safe-area-inset-bottom)); }
+  .floating-whatsapp { bottom: 76px; right: 14px; width: 50px; height: 50px; font-size: 1.4rem; }
+  body { padding-bottom: 68px; }
+  .salon-footer { padding-bottom: 5.5rem; }
+  .section-pad { padding: 2.6rem 0; }
+  .hero-slide { min-height: 58vh; padding: 2rem 0; }
+  .hero-title { font-size: 2rem; }
+  .hero-content .lead { font-size: 0.96rem; }
+  .luxe-card img.card-img-top { height: 200px; }
+  .ba-container { height: 260px; }
+  .wizard-step-pill { font-size: 0.74rem; padding: 0.35rem 0.7rem; }
+  .carousel-control-prev, .carousel-control-next { display: none; }
+  .btn-luxury.btn-lg, .btn-outline-luxury.btn-lg { padding: 0.6rem 1.3rem; font-size: 0.95rem; }
+}
+@media (max-width: 400px) {
+  .brand-logo { font-size: 1.3rem; }
+  .hero-title { font-size: 1.75rem; }
+}
+
+/* Booking Wizard Steps */
+.wizard-step-pill {
+  border-radius: 50px;
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--bg-sand);
+  color: var(--text-muted);
+  border: 1px solid var(--border-soft);
+}
+.wizard-step-pill.active {
+  background: var(--text-dark);
+  color: #fff;
+  border-color: var(--text-dark);
+}
+.wizard-step-pill.done {
+  background: rgba(197, 155, 109, 0.2);
+  color: var(--gold-dark);
+}
+.slot-btn {
+  border: 1px solid var(--border-soft);
+  background: #fff;
+  border-radius: 10px;
+  padding: 0.55rem 0.9rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.slot-btn:hover, .slot-btn.selected {
+  background: var(--rose);
+  color: #fff;
+  border-color: var(--rose);
+}
+.selectable-card {
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+.selectable-card.selected {
+  border-color: var(--rose);
+  background: #FFF9F8;
+}
+
+/* Footer */
+.salon-footer {
+  background: var(--text-dark);
+  color: #E5DCD3;
+  padding-top: 4.5rem;
+  padding-bottom: 2rem;
+}
+.salon-footer a {
+  color: #D5C8BC;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.salon-footer a:hover {
+  color: var(--gold);
+}
